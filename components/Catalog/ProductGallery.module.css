@@ -2,7 +2,7 @@
   width: 100%;
   min-width: 0;
   max-width: 640px;
-  margin-top: 50px;
+  margin: 0 auto;
   --swiper-navigation-color: #111;
   --swiper-pagination-color: #111;
   --swiper-navigation-size: 26px;
@@ -19,9 +19,4 @@
 }
 .image {
   object-fit: contain;
-}
-@media (min-width: 1024px) {
-  .gallery {
-    width: 45%;
-  }
 }

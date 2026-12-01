@@ -51,16 +51,22 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
         <button type="button" onClick={handleBack} className={css.backbutton}>
           Назад
         </button>
-        <ProductGallery
-          images={[sneaker.image, ...(sneaker.images || [])]}
-          name={sneaker.name}
-        />
+        <div className={css.mediaColumn}>
+          <ProductGallery
+            images={[sneaker.image, ...(sneaker.images || [])]}
+            name={sneaker.name}
+          />
+          {sneaker.description && (
+            <section className={css.description} aria-label="Опис товару">
+              <h2>Опис товару</h2>
+              <div dangerouslySetInnerHTML={{ __html: sneaker.description }} />
+            </section>
+          )}
+        </div>
 
         <div className={css.content}>
           <h1 className={css.title}>{sneaker.name}</h1>
           <p className={css.price}>{sneaker.price} грн</p>
-
-          <div dangerouslySetInnerHTML={{ __html: sneaker.description }} />
 
           <p className={css.article}>арт: {sneaker.barcode}</p>
           <p>{sneaker.category}</p>
