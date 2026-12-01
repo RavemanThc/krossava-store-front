@@ -68,8 +68,14 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
           <h1 className={css.title}>{sneaker.name}</h1>
           <p className={css.price}>{sneaker.price} грн</p>
 
-          <p className={css.article}>арт: {sneaker.barcode}</p>
-          <p>{sneaker.category}</p>
+          <section className={css.characteristics} aria-label="Характеристики товару">
+            <h2>Характеристики</h2>
+            <dl>
+              {sneaker.brand && <div><dt>Бренд</dt><dd>{sneaker.brand}</dd></div>}
+              {sneaker.barcode && <div><dt>Артикул</dt><dd>{sneaker.barcode}</dd></div>}
+              {sneaker.category && <div><dt>Категорія</dt><dd>{sneaker.category}</dd></div>}
+            </dl>
+          </section>
           {/* SIZE SELECT */}
           <div className={css.sizeHeading}>
             <span>Розміри:</span>

@@ -151,3 +151,9 @@
   .returnChevron { transition: none; }
   .returnMenu[open] .returnContent { animation: none; }
 }
+
+.characteristics { width: min(100%, 520px); text-align: left; }
+.characteristics h2 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.characteristics dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
+.characteristics dt { color: #666; }
+.characteristics dd { margin: 0; overflow-wrap: anywhere; }
