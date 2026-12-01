@@ -64,7 +64,6 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
 
           <p className={css.article}>арт: {sneaker.barcode}</p>
           <p>{sneaker.category}</p>
-          <p className={css.purchaseTerms}>Доставка протягом 2 днів з моменту оформлення замовлення. Вартість — 70–150 грн залежно від населеного пункту. <Link href="/delivery">Умови доставки</Link></p>
           {/* SIZE SELECT */}
           <div className={css.sizeHeading}>
             <span>Розміри:</span>
@@ -101,6 +100,20 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
           >
             додати у кошик
           </button>
+          <details className={css.returnMenu}>
+            <summary>
+              <span>Доставка та оплата</span>
+              <svg className={css.returnChevron} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <div className={css.returnContent}>
+              <p>Доставка <strong>Новою поштою</strong> протягом 2 днів з моменту оформлення замовлення.</p>
+              <p>Вартість — <strong>70–150 грн</strong> залежно від населеного пункту, оплачується окремо.</p>
+              <p>Оплата при отриманні через Нову пошту. Комісія за переказ коштів оплачується окремо. Менеджер підтвердить наявність товару та узгодить відділення й деталі замовлення.</p>
+              <Link href="/delivery">Повні умови доставки та оплати →</Link>
+            </div>
+          </details>
           <details className={css.returnMenu}>
             <summary>
               <span>Повернення та обмін</span>
