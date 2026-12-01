@@ -41,7 +41,7 @@ export default function MobileMenu() {
           <Navigation onNavigate={() => setIsOpen(false)} />
         </div>
       </div>
-      <SearchBar />
+      <SearchBar variant="mobile" />
     </div>
   );
 }

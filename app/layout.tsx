@@ -24,6 +24,9 @@ const siteUrl = "https://krossava.com.ua";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  ...(process.env.WEBMCP_ORIGIN_TRIAL_TOKEN ? {
+    other: { "origin-trial": process.env.WEBMCP_ORIGIN_TRIAL_TOKEN },
+  } : {}),
 
   title: {
     default: "Krossava — Купити брендові кросівки в Україні",
@@ -161,7 +164,6 @@ const store = {
   image: "https://krossava.com.ua/og-image.jpg",
   logo: "https://krossava.com.ua/Logo.webp",
 
-  acceptedPaymentMethod: ["Visa", "MasterCard"],
   areaServed: "UA",
 
   sameAs: [contacts.instagram, contacts.telegram],
@@ -186,6 +188,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uk">
+      <head>
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json" />
+        <link rel="ard" href="/.well-known/ard.json" type="application/ai-catalog+json" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Header />
         <main>{children}</main>

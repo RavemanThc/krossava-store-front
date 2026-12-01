@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:krossava.com.ua:catalog",
+      "displayName": "Каталог взуття KROSSAVA",
+      "type": "text/html",
+      "url": "https://krossava.com.ua/sneakers",
+      "description": "Пошук взуття та перегляд наявних розмірів через видиму форму WebMCP.",
+      "representativeQueries": [
+        "Знайти ASICS GEL-Kayano у KROSSAVA",
+        "Які кросівки є у розмірі 42?"
+      ]
+    },
+    {
+      "identifier": "urn:air:krossava.com.ua:checkout",
+      "displayName": "Замовлення KROSSAVA",
+      "type": "text/html",
+      "url": "https://krossava.com.ua/cart",
+      "description": "Форма заявки для товарів у кошику; покупець перевіряє дані та підтверджує надсилання кнопкою.",
+      "representativeQueries": [
+        "Оформити товари з мого кошика",
+        "Заповнити контакти для замовлення"
+      ]
+    },
+    {
+      "identifier": "urn:air:krossava.com.ua:store-guide",
+      "displayName": "Інформація про KROSSAVA",
+      "type": "text/plain",
+      "url": "https://krossava.com.ua/llms.txt",
+      "description": "Стислий опис магазину та посилання на каталог, доставку, повернення й контакти.",
+      "representativeQueries": [
+        "Які умови доставки KROSSAVA?",
+        "Як зв’язатися з магазином KROSSAVA?"
+      ]
+    }
+  ]
+}

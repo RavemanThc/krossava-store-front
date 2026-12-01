@@ -65,7 +65,6 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
           <p className={css.article}>арт: {sneaker.barcode}</p>
           <p>{sneaker.category}</p>
           <p className={css.purchaseTerms}>Доставка протягом 2 днів з моменту оформлення замовлення. Вартість — 70–150 грн залежно від населеного пункту. <Link href="/delivery">Умови доставки</Link></p>
-          <p className={css.purchaseTerms}>Повернення та обмін протягом 14 днів з моменту отримання за умови збереження товарного вигляду. <Link href="/return-and-exchange-policy">Докладніше</Link></p>
           {/* SIZE SELECT */}
           <div className={css.sizeHeading}>
             <span>Розміри:</span>
@@ -102,6 +101,21 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
           >
             додати у кошик
           </button>
+          <details className={css.returnMenu}>
+            <summary>
+              <span>Повернення та обмін</span>
+              <svg className={css.returnChevron} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <div className={css.returnContent}>
+              <p><strong>14 календарних днів</strong> з моменту отримання замовлення.</p>
+              <p>Взуття належної якості має бути без слідів носіння, зі збереженим товарним виглядом, ярликами та комплектацією.</p>
+              <p>Перед поверненням зверніться до менеджера. Відправлення — Новою поштою, без післяплати та з оплаченою доставкою. Одразу надішліть менеджеру ТТН.</p>
+              <p>Кошти повертаємо на картку протягом 7 календарних днів після отримання товару, або раніше, якщо цього вимагає закон. Випадки браку та відшкодування витрат розглядаються за законодавством.</p>
+              <Link href="/return-and-exchange-policy">Повні умови та адреса повернення →</Link>
+            </div>
+          </details>
         </div>
       </section>
     </>

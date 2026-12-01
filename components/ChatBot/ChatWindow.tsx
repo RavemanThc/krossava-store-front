@@ -79,7 +79,7 @@ const ChatWindow = () => {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const text = value.trim();
+    const text = String(new FormData(event.currentTarget).get("message") ?? "").trim();
 
     if (!text || isLoading || isBlocked) return;
 
@@ -124,8 +124,14 @@ const ChatWindow = () => {
         {isLoading && <p>Шукаю...</p>}
       </div>
 
-      <form onSubmit={handleSubmit} className={css.chatBotForm}>
+      <form onSubmit={handleSubmit} className={css.chatBotForm}
+        toolname="ask_catalog_assistant"
+        tooldescription="Надіслати запит помічнику KROSSAVA щодо пошуку взуття. Діє ліміт повідомлень, показаний у формі.">
         <textarea
+          name="message"
+          aria-label="Запит до помічника з вибору взуття"
+          toolparamdescription="Опишіть, яке взуття шукаєте; не передавайте платіжні дані."
+          required
           className={css.chatBotMessage}
           value={value}
           onChange={(event) => setValue(event.target.value)}

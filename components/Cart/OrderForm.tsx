@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import Link from "next/link";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import toast from "react-hot-toast";
@@ -73,7 +74,9 @@ export default function OrderForm() {
       }}
     >
       {({ isSubmitting }) => (
-        <Form className={css.form}>
+        <Form className={css.form}
+          toolname="request_order"
+          tooldescription="Заповнити контактні дані для замовлення товарів поточного кошика. Покупець перевіряє кошик, розміри, кількість і контакти та натискає Замовити. Надсилання створює заявку менеджеру; оплата тут не проводиться.">
           <fieldset className={css.fieldset}>
             <legend>Дані отримувача</legend>
 
@@ -84,6 +87,10 @@ export default function OrderForm() {
             <Field
               id={`${id}-firstname`}
               name="firstname"
+              required
+              minLength={2}
+              maxLength={30}
+              toolparamdescription="Ім’я отримувача."
               className={css.field}
               placeholder="Владислав"
             />
@@ -101,6 +108,10 @@ export default function OrderForm() {
             <Field
               id={`${id}-lastname`}
               name="lastname"
+              required
+              minLength={2}
+              maxLength={30}
+              toolparamdescription="Прізвище отримувача."
               className={css.field}
               placeholder="Гаркуша"
             />
@@ -118,6 +129,10 @@ export default function OrderForm() {
             <Field
               id={`${id}-socialMedia`}
               name="socialMedia"
+              required
+              minLength={2}
+              maxLength={50}
+              toolparamdescription="Контакт покупця: телефон Viber або ім’я користувача Telegram чи Instagram."
               className={css.field}
               placeholder="Kros_savaua"
             />
@@ -132,7 +147,11 @@ export default function OrderForm() {
             Доставка — 70–150 грн залежно від населеного пункту, оплачується окремо. Точну вартість уточнюйте у менеджера.
           </p>
           <p className={css.managerText}>
-            Наш менеджер зв&#39;яжеться з вами для уточнення деталей замовлення.
+            Оплата — при отриманні через Нову пошту. Комісія за переказ коштів оплачується окремо. Наш менеджер зв&#39;яжеться з вами для уточнення деталей замовлення.
+          </p>
+
+          <p className={css.managerText}>
+            Перед надсиланням заявки ознайомтеся з <Link href="/delivery">доставкою та оплатою</Link>, <Link href="/return-and-exchange-policy">правилами повернення</Link>, <Link href="/privacy">угодою користувача</Link> та <Link href="/privacy-policy">політикою конфіденційності</Link>.
           </p>
 
           <button

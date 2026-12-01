@@ -1,14 +1,16 @@
 "use client";
 import { FiSearch } from "react-icons/fi";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./Header.module.css";
 interface SubmitFormProp {
+  variant?: "desktop" | "mobile";
   onSubmit?: (value: string) => void;
 }
 
-export default function SearchBar({ onSubmit }: SubmitFormProp) {
+export default function SearchBar({ onSubmit, variant = "desktop" }: SubmitFormProp) {
+  const inputId = useId();
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -27,15 +29,21 @@ export default function SearchBar({ onSubmit }: SubmitFormProp) {
   };
 
   return (
-    <form action={handleSearch} className={styles.form}>
+    <form action={handleSearch} className={styles.form}
+      toolname={`search_products_${variant}`}
+      tooldescription="Знайти товари KROSSAVA за назвою моделі, брендом або артикулом та відкрити результати каталогу.">
       <div className={styles.searchForm}>
-        <label htmlFor="search-input" className={styles.visuallyHidden}>
+        <label htmlFor={inputId} className={styles.visuallyHidden}>
           Пошук товарів
         </label>
 
         <input
-          id="search-input"
+          id={inputId}
           name="query"
+          type="search"
+          required
+          maxLength={200}
+          toolparamdescription="Назва моделі, бренд або артикул товару для пошуку."
           className={styles.input}
           placeholder="Пошук"
         />

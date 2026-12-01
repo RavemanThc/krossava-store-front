@@ -61,7 +61,7 @@ export default function Footer() {
                 Контакти
               </Link>
             </li>
-            <li><Link href="/delivery" className={`${css.link} ${pathname === "/delivery" ? css.active : ""}`}>Доставка</Link></li>
+            <li><Link href="/delivery" className={`${css.link} ${pathname === "/delivery" ? css.active : ""}`}>Доставка та оплата</Link></li>
           </ul>
         </nav>
       </div>
