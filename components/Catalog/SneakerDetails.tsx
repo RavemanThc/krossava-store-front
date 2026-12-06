@@ -74,6 +74,12 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
               {sneaker.brand && <div><dt>Бренд</dt><dd>{sneaker.brand}</dd></div>}
               {sneaker.barcode && <div><dt>Артикул</dt><dd>{sneaker.barcode}</dd></div>}
               {sneaker.category && <div><dt>Категорія</dt><dd>{sneaker.category}</dd></div>}
+              {sneaker.characteristics?.map(({ name, value }) => (
+                <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+              ))}
+              {!sneaker.characteristics?.some(({ name }) => name === "Сезон") && (
+                <div><dt>Сезон</dt><dd>Не вказано</dd></div>
+              )}
             </dl>
           </section>
           {/* SIZE SELECT */}

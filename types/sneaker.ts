@@ -26,6 +26,7 @@ export interface Sneaker {
   image: string;
   images?: string[];
   description: string;
+  characteristics?: { name: string; value: string }[];
   sizes: Size[];
   sizeChart?: { size: string; cm: number }[];
   barcode: string;
