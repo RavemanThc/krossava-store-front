@@ -17,6 +17,7 @@ type Props = {
 
 const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
   const [selectedSize, setSelectedSize] = useState<Size | null>(() => sneaker.sizes.find(size => size.size === initialSize && size.quantity > 0) ?? null);
+  const inStock = sneaker.sizes.some(size => size.quantity > 0);
   const addToCart = useCart((state) => state.addToCart);
   const router = useRouter();
   const addToHistory = useHistoryStore((state) => state.addToHistory);
@@ -27,7 +28,8 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
     router.back();
   };
   const handleAddToCart = () => {
-    if (!selectedSize) {
+    if (!inStock) return false;
+    if (!selectedSize || !sneaker.sizes.some(size => size.size === selectedSize.size && size.quantity > 0)) {
       toast.error("Оберіть розмір");
       return false;
     }
@@ -67,6 +69,7 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
         <div className={css.content}>
           <h1 className={css.title}>{sneaker.name}</h1>
           <p className={css.price}>{sneaker.price} грн</p>
+          {!inStock && <p role="status">Немає в наявності</p>}
 
           <section className={css.characteristics} aria-label="Характеристики товару">
             <h2>Характеристики</h2>
@@ -113,10 +116,11 @@ const SneakerDetailsClient = ({ sneaker, initialSize }: Props) => {
 
           <button
             type="button"
+            disabled={!inStock}
             className={css.orderButton}
             onClick={handleAddToCart}
           >
-            додати у кошик
+            {inStock ? "додати у кошик" : "немає в наявності"}
           </button>
           <details className={css.returnMenu}>
             <summary>

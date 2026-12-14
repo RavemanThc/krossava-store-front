@@ -157,3 +157,5 @@
 .characteristics dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; }
 .characteristics dt { color: #666; }
 .characteristics dd { margin: 0; overflow-wrap: anywhere; }
+
+.orderButton:disabled { opacity: 0.5; cursor: not-allowed; }
